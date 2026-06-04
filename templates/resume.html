@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>{{ resume.full_name or 'Resume' }}</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Segoe UI', system-ui, sans-serif; color: #1a1a2e; line-height: 1.45; padding: 2rem; max-width: 800px; margin: 0 auto; }
+    h1 { font-size: 1.75rem; font-weight: 700; letter-spacing: -0.02em; }
+    .contact { color: #4a5568; font-size: 0.9rem; margin-top: 0.35rem; }
+    section { margin-top: 1.25rem; }
+    h2 { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.12em; color: #6366f1; border-bottom: 2px solid #e0e7ff; padding-bottom: 0.25rem; margin-bottom: 0.5rem; }
+    .summary { font-size: 0.95rem; }
+    .skills { display: flex; flex-wrap: wrap; gap: 0.35rem; }
+    .skill { background: #eef2ff; color: #4338ca; padding: 0.2rem 0.55rem; border-radius: 4px; font-size: 0.8rem; }
+    .entry { margin-bottom: 0.75rem; }
+    .entry h3 { font-size: 1rem; }
+    .meta { color: #64748b; font-size: 0.85rem; }
+    ul { margin-left: 1.1rem; margin-top: 0.25rem; }
+    li { font-size: 0.9rem; margin-bottom: 0.15rem; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>{{ resume.full_name or 'Your Name' }}</h1>
+    <p class="contact">
+      {% if resume.email %}{{ resume.email }}{% endif %}
+      {% if resume.phone %} · {{ resume.phone }}{% endif %}
+      {% if resume.location %} · {{ resume.location }}{% endif %}
+      {% if resume.linkedin %} · {{ resume.linkedin }}{% endif %}
+    </p>
+  </header>
+
+  {% if resume.summary %}
+  <section>
+    <h2>Summary</h2>
+    <p class="summary">{{ resume.summary }}</p>
+  </section>
+  {% endif %}
+
+  {% if resume.skills %}
+  <section>
+    <h2>Skills</h2>
+    <div class="skills">
+      {% for skill in resume.skills %}<span class="skill">{{ skill }}</span>{% endfor %}
+    </div>
+  </section>
+  {% endif %}
+
+  {% for block, label in [('experience', 'Experience'), ('education', 'Education'), ('projects', 'Projects'), ('certifications', 'Certifications')] %}
+  {% if resume[block] %}
+  <section>
+    <h2>{{ label }}</h2>
+    {% for item in resume[block] %}
+    <div class="entry">
+      {% if item is mapping %}
+      <h3>{{ item.title or item.role or item.name or item.degree or 'Entry' }}</h3>
+      <p class="meta">
+        {{ item.company or item.school or item.issuer or '' }}
+        {% if item.dates or item.period %} · {{ item.dates or item.period }}{% endif %}
+      </p>
+      {% if item.bullets %}
+      <ul>{% for b in item.bullets %}<li>{{ b }}</li>{% endfor %}</ul>
+      {% elif item.description %}
+      <ul>{% for line in item.description.split('\n') if line.strip() %}<li>{{ line.strip() }}</li>{% endfor %}</ul>
+      {% endif %}
+      {% else %}
+      <p>{{ item }}</p>
+      {% endif %}
+    </div>
+    {% endfor %}
+  </section>
+  {% endif %}
+  {% endfor %}
+</body>
+</html>

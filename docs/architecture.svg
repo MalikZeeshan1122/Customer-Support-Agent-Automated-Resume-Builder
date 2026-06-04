@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 280" fill="none">
+  <rect width="720" height="280" rx="12" fill="#0c0e14"/>
+  <text x="360" y="28" fill="#e8ecf4" font-family="system-ui" font-size="14" text-anchor="middle" font-weight="600">ResumeFlow AI  Agentic Architecture</text>
+  <rect x="40" y="50" width="100" height="44" rx="8" fill="#1c2230" stroke="#6366f1"/>
+  <text x="90" y="77" fill="#e8ecf4" font-size="11" text-anchor="middle">User</text>
+  <rect x="180" y="50" width="100" height="44" rx="8" fill="#1c2230" stroke="#6366f1"/>
+  <text x="230" y="77" fill="#e8ecf4" font-size="11" text-anchor="middle">React UI</text>
+  <rect x="320" y="50" width="100" height="44" rx="8" fill="#1c2230" stroke="#6366f1"/>
+  <text x="370" y="77" fill="#e8ecf4" font-size="11" text-anchor="middle">FastAPI</text>
+  <rect x="460" y="50" width="120" height="44" rx="8" fill="#312e81" stroke="#818cf8"/>
+  <text x="520" y="77" fill="#e8ecf4" font-size="11" text-anchor="middle">Orchestrator</text>
+  <path d="M140 72 H180 M280 72 H320 M420 72 H460" stroke="#4a5568" stroke-width="2"/>
+  <rect x="380" y="130" width="140" height="50" rx="8" fill="#164e63" stroke="#22d3ee"/>
+  <text x="450" y="155" fill="#e8ecf4" font-size="11" text-anchor="middle">Support Agent</text>
+  <text x="450" y="172" fill="#8b95a8" font-size="9" text-anchor="middle">RAG + Tickets</text>
+  <rect x="560" y="130" width="140" height="50" rx="8" fill="#4c1d95" stroke="#a78bfa"/>
+  <text x="630" y="155" fill="#e8ecf4" font-size="11" text-anchor="middle">Resume Agent</text>
+  <text x="630" y="172" fill="#8b95a8" font-size="9" text-anchor="middle">Tools + Store</text>
+  <path d="M520 94 L450 130 M520 94 L630 130" stroke="#6366f1" stroke-width="2"/>
+  <rect x="80" y="210" width="120" height="44" rx="8" fill="#1c2230" stroke="#2a3344"/>
+  <text x="140" y="237" fill="#8b95a8" font-size="10" text-anchor="middle">Vector KB</text>
+  <rect x="300" y="210" width="120" height="44" rx="8" fill="#1c2230" stroke="#2a3344"/>
+  <text x="360" y="237" fill="#8b95a8" font-size="10" text-anchor="middle">Resume JSON</text>
+  <path d="M450 180 L140 210 M630 180 L360 210" stroke="#2a3344" stroke-width="1.5" stroke-dasharray="4"/>
+</svg>
